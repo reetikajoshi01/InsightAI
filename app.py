@@ -14,9 +14,9 @@ from modules.analytics import (
 from modules.insights import generate_business_insights
 
 
-# --------------------------------------------------
+
 # PAGE CONFIGURATION
-# --------------------------------------------------
+
 
 st.set_page_config(
     page_title="InsightAI Dashboard",
@@ -30,18 +30,21 @@ st.subheader(
 )
 
 
-# --------------------------------------------------
+
 # LOAD DATASET
-# --------------------------------------------------
+
 
 @st.cache_data
 def get_data():
-    return load_sales_data("data/sales_candidate1.csv")
+    return load_sales_data("data/sales_candidate1.csv.gz")
 
 
 try:
-
     df = get_data()
+
+
+
+
 
     # Prepare date column
     df["InvoiceDate"] = pd.to_datetime(
@@ -51,9 +54,9 @@ try:
 
     st.success("Sales dataset loaded successfully!")
 
-    # --------------------------------------------------
+   
     # SIDEBAR FILTERS
-    # --------------------------------------------------
+   
 
     st.sidebar.header("🔍 Dashboard Filters")
 
@@ -95,9 +98,9 @@ try:
         max_value=max_date
     )
 
-    # --------------------------------------------------
+   
     # APPLY FILTERS
-    # --------------------------------------------------
+
 
     filtered_df = df[
         df["Country"].isin(selected_countries)
@@ -125,9 +128,9 @@ try:
         f"{len(filtered_df):,} records selected"
     )
 
-    # --------------------------------------------------
+   
     # BUSINESS OVERVIEW
-    # --------------------------------------------------
+  
 
     kpis = calculate_kpis(filtered_df)
 
@@ -157,11 +160,11 @@ try:
 
     st.divider()
 
-    # --------------------------------------------------
+   
     # ESTIMATED PROFIT ANALYSIS
-    # --------------------------------------------------
+ 
 
-    st.header("💰 Estimated Profit Analysis")
+    st.header(" Estimated Profit Analysis")
 
     total_cost = filtered_df["Estimated_Cost"].sum()
 
@@ -197,9 +200,9 @@ try:
 
     st.divider()
 
-    # --------------------------------------------------
+    
     # MONTHLY REVENUE ANALYSIS
-    # --------------------------------------------------
+    
 
     st.header("📅 Monthly Revenue Analysis")
 
@@ -228,11 +231,11 @@ try:
 
     st.divider()
 
-    # --------------------------------------------------
+    
     # PRODUCT AND COUNTRY ANALYSIS
-    # --------------------------------------------------
+   
 
-    st.header("🌍 Product and Country Analysis")
+    st.header(" Product and Country Analysis")
 
     col1, col2 = st.columns(2)
 
@@ -303,9 +306,9 @@ try:
 
     st.divider()
 
-    # --------------------------------------------------
+   
     # AUTOMATIC BUSINESS INSIGHTS
-    # --------------------------------------------------
+    
 
     st.header("🤖 Automatic Business Insights")
 
@@ -345,9 +348,9 @@ try:
 
     st.divider()
 
-    # --------------------------------------------------
+  
     # SALES DATA PREVIEW
-    # --------------------------------------------------
+  
 
     st.header("📋 Sales Data Preview")
 
@@ -361,9 +364,9 @@ try:
         use_container_width=True
     )
 
-    # --------------------------------------------------
+    
     # DOWNLOAD FILTERED DATA
-    # --------------------------------------------------
+    
 
     csv_data = filtered_df.to_csv(
         index=False
@@ -378,9 +381,9 @@ try:
 
     st.divider()
 
-    # --------------------------------------------------
+    
     # FOOTER
-    # --------------------------------------------------
+
 
     st.caption(
         "InsightAI provides business analytics and decision "
